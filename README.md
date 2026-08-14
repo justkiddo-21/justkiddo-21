@@ -5,7 +5,7 @@
 </h1>
 
 ### 🧭 About me
-- 🔧 Security Infrastructure at **ICOOL** — hardening, access control, and infra security across branches (since )
+- 🔧 Security Infrastructure at **ICOOL** — hardening, access control, and infra security across branches (since 2026)
 - 🛡️ Hybrid Pentester at **MONA.Host & System443** (since Mar 2026)
 - 🎓 B.Eng. Software Engineering — Ho Chi Minh University of Industry and Trade (HUIT), 2026
 - 🏠 Home lab tinkerer — FreeIPA, GLPI, self-hosted mail, Discord bots
@@ -48,11 +48,59 @@ Passwordless-first login pipeline tying **FreeIPA** (identity + Kerberos policy)
 
 <br/>
 
-### 📊 GitHub Stats
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=justkiddo-21&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=justkiddo-21&layout=compact&theme=tokyonight&hide_border=true" />
+### 🤖 Recent build — ICOOL AI Support Agent
+Multi-channel Vietnamese customer-support bot for a karaoke chain, running across multiple Facebook Pages with per-page behavior, a hybrid RAG knowledge base, and a self-learning loop that mines real staff replies instead of relying purely on hand-written prompts.
+
+- 🗂️ **Hybrid RAG over deterministic data** — pricing/branch data is pre-computed server-side (Postgres) instead of trusting the LLM to merge/reformat structured tables; knowledge-graph + vector retrieval (LightRAG/RAG-Anything) handles unstructured docs (menus, promos, policies).
+- 📖 **Self-learning from real CSKH conversations** — a background job mines a "listen-only" page where staff reply directly, extracts reusable knowledge (staff-reviewed) and real phrasing style (auto-fed back as few-shot examples) on a recurring cycle.
+- 📬 **One webhook, three Facebook Pages, three behaviors** — dev/staging/production pages share an adapter, including a fully silent "observe-only" mode that still captures both sides of a conversation without ever auto-replying.
+- 🛡️ **Fail silent, not loud** — internal errors never leak into a customer's chat; they trigger a staff email alert instead, with full details kept server-side for debugging.
+- 📊 **Ops dashboard** (Node/Express) — live conversation tracking, knowledge-graph visualization, ingestion pipeline control, and a review queue for the self-learning pipeline.
+
+<p align="left">
+  <b>Languages</b><br/>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
 </p>
+<p align="left">
+  <b>Backend</b><br/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" />
+</p>
+<p align="left">
+  <b>LLM</b><br/>
+  <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white" />
+  <img src="https://img.shields.io/badge/Claude%20Agent%20SDK-D97757?style=flat-square&logo=anthropic&logoColor=white" />
+  <img src="https://img.shields.io/badge/Ollama%20%2F%20Llama%203.1-000000?style=flat-square&logo=ollama&logoColor=white" />
+</p>
+<p align="left">
+  <b>RAG / Vector Search</b><br/>
+  <img src="https://img.shields.io/badge/LightRAG-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/RAG--Anything-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white" />
+  <img src="https://img.shields.io/badge/BGE--M3%20Embeddings-4B5563?style=flat-square" />
+</p>
+<p align="left">
+  <b>Vision / Document Processing</b><br/>
+  <img src="https://img.shields.io/badge/Claude%20Vision-D97757?style=flat-square&logo=claude&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
+  <img src="https://img.shields.io/badge/EasyOCR-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/Docling-4B5563?style=flat-square" />
+</p>
+<p align="left">
+  <b>Databases</b><br/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/ScyllaDB-4A154B?style=flat-square&logo=scylladb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
+</p>
+<p align="left">
+  <b>Infra / Integrations</b><br/>
+  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/Facebook%20Messenger%20Platform-0866FF?style=flat-square&logo=messenger&logoColor=white" />
+</p>
+
+<br/>
 
 ### 📈 Hoạt động (31 ngày gần nhất)
 <p align="center">
