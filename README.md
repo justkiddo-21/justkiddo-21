@@ -9,7 +9,7 @@
 - 🛡️ Hybrid Pentester at **MONA.Host & System443** (since Mar 2026)
 - 🎓 B.Eng. Software Engineering — Ho Chi Minh University of Industry and Trade (HUIT), 2026
 - 🏠 Home lab tinkerer — FreeIPA, GLPI, self-hosted mail, Discord bots
-- 🌏 Vietnam · vi / en
+- 🌏 Vietnam · vi / en / jp
 
 <br/>
 
