@@ -21,46 +21,57 @@
 </p>
 
 ### 🛠️ Stack
+
+| Category | Tools |
+|---|---|
+| **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=white) |
+| **Identity & Security** | ![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?style=flat-square&logo=keycloak&logoColor=white) ![Kerberos/FreeIPA](https://img.shields.io/badge/Kerberos%20%2F%20FreeIPA-B71C1C?style=flat-square&logo=redhat&logoColor=white) |
+| **Infrastructure** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) |
+| **Tooling** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Discord.py](https://img.shields.io/badge/Discord.py-5865F2?style=flat-square&logo=discord&logoColor=white) |
+
+<br/>
+
+### 🚀 Main On-going Projects
+
+#### 🔐 Zero-Trust SSH for the Edge Fleet — CA-Backed SSO, Thin-Bastion Design
+A passwordless-first SSH access model for a self-hosted edge fleet, tying **FreeIPA** (identity + Kerberos policy), **Keycloak** (SSO broker — password+TOTP alongside WebAuthn passkeys) and **Smallstep-CA** (short-lived SSH certificate issuance) into one login flow. A custom Keycloak authenticator closes a real gap in its stock Kerberos support — Keycloak only recognizes Active Directory's expired-password error, so it was silently letting FreeIPA users with expired credentials straight through; the fix does a live check against the KDC instead. Hosts trust ephemeral certificates rather than long-lived keys, and a thin bastion just relays sessions that are already authenticated.
+
 <p align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
+  <b>Identity & PKI</b><br/>
   <img src="https://img.shields.io/badge/Keycloak-4D4D4D?style=flat-square&logo=keycloak&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kerberos%20%2F%20FreeIPA-B71C1C?style=flat-square&logo=redhat&logoColor=white" />
-  <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/Discord.py-5865F2?style=flat-square&logo=discord&logoColor=white" />
+  <img src="https://img.shields.io/badge/FreeIPA-B71C1C?style=flat-square&logo=redhat&logoColor=white" />
+  <img src="https://img.shields.io/badge/Smallstep--CA-4B5563?style=flat-square" />
+</p>
+<p align="left">
+  <b>Auth Protocols</b><br/>
+  <img src="https://img.shields.io/badge/Kerberos-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/LDAPs-4B5563?style=flat-square" />
+</p>
+<p align="left">
+  <b>Edge & Network</b><br/>
+  <img src="https://img.shields.io/badge/Cloudflare%20Zero--Trust-F38020?style=flat-square&logo=cloudflare&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloudflare%20Tunnel%20%26%20Mesh-F38020?style=flat-square&logo=cloudflare&logoColor=white" />
+  <img src="https://img.shields.io/badge/Traefik-24A1C1?style=flat-square&logo=traefikproxy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Podman-892CA0?style=flat-square&logo=podman&logoColor=white" />
+</p>
+<p align="left">
+  <b>Languages</b><br/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" />
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" />
 </p>
 
 <br/>
 
-### 🔐 Recent build — Zero-trust SSH SSO for a self-hosted fleet
-Passwordless-first login pipeline tying **FreeIPA** (identity + Kerberos policy), **Keycloak** (SSO broker), and **step-ca** (ephemeral SSH certs) together so nobody types a long-lived credential to reach a box.
-
-- 🪪 **FreeIPA is the single source of truth** — Keycloak federates over LDAP, no shadow users.
-- ⏳ **Expired Kerberos passwords actually block login** — shipped a custom Keycloak Authenticator SPI (Java) that does a live AS-REQ against the KDC, since Keycloak's stock Kerberos support only recognizes Active Directory's error strings and silently let FreeIPA users with expired passwords straight through.
-- 🔑 **Two front doors, one flow** — classic password (+TOTP, phased rollout) side by side with **WebAuthn passkeys** for tap-to-login.
-- 📜 **step-ca issues short-TTL SSH certs** after SSO, trusted end-to-end from jumphost to edge fleet — no more static keys floating around.
-- 🐳 Everything reproducible via `podman-compose`, config templated through `.env` so nothing sensitive touches git.
-
-<br/>
-
-### 🤖 Recent build — ICOOL AI Support Agent
-Multi-channel Vietnamese customer-support bot for a karaoke chain, running across multiple Facebook Pages with per-page behavior, a hybrid RAG knowledge base, and a self-learning loop that mines real staff replies instead of relying purely on hand-written prompts.
-
-- 🗂️ **Hybrid RAG over deterministic data** — pricing/branch data is pre-computed server-side (Postgres) instead of trusting the LLM to merge/reformat structured tables; knowledge-graph + vector retrieval (LightRAG/RAG-Anything) handles unstructured docs (menus, promos, policies).
-- 📖 **Self-learning from real CSKH conversations** — a background job mines a "listen-only" page where staff reply directly, extracts reusable knowledge (staff-reviewed) and real phrasing style (auto-fed back as few-shot examples) on a recurring cycle.
-- 📬 **One webhook, three Facebook Pages, three behaviors** — dev/staging/production pages share an adapter, including a fully silent "observe-only" mode that still captures both sides of a conversation without ever auto-replying.
-- 🛡️ **Fail silent, not loud** — internal errors never leak into a customer's chat; they trigger a staff email alert instead, with full details kept server-side for debugging.
-- 📊 **Ops dashboard** (Node/Express) — live conversation tracking, knowledge-graph visualization, ingestion pipeline control, and a review queue for the self-learning pipeline.
+#### 🤖 Hybrid-RAG Support Agent
+A Vietnamese-language customer-support agent for a multi-branch karaoke chain, running across several Facebook Pages behind a single webhook with per-page behavior. Deterministic data — pricing, branch details — comes straight from Postgres instead of being reconstructed by the model, while a hybrid RAG layer (LightRAG + RAG-Anything over BGE-M3 embeddings) covers everything unstructured: menus, promos, policy docs. A background job mines real staff replies from a silent observe-only page to keep both the knowledge base and response style current, and failures are designed to fail silent to the customer with alerts routed to staff instead.
 
 <p align="left">
-  <b>Languages</b><br/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+  <b>RAG & Embeddings</b><br/>
+  <img src="https://img.shields.io/badge/LightRAG-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/RAG--Anything-4B5563?style=flat-square" />
+  <img src="https://img.shields.io/badge/BAAI%2Fbge--m3-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />
 </p>
 <p align="left">
   <b>Backend</b><br/>
@@ -72,17 +83,10 @@ Multi-channel Vietnamese customer-support bot for a karaoke chain, running acros
   <b>LLM</b><br/>
   <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white" />
   <img src="https://img.shields.io/badge/Claude%20Agent%20SDK-D97757?style=flat-square&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/Ollama%20%2F%20Llama%203.1-000000?style=flat-square&logo=ollama&logoColor=white" />
+  <img src="https://img.shields.io/badge/Ollama%2FLlama%203.1-000000?style=flat-square&logo=ollama&logoColor=white" />
 </p>
 <p align="left">
-  <b>RAG / Vector Search</b><br/>
-  <img src="https://img.shields.io/badge/LightRAG-4B5563?style=flat-square" />
-  <img src="https://img.shields.io/badge/RAG--Anything-4B5563?style=flat-square" />
-  <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white" />
-  <img src="https://img.shields.io/badge/BGE--M3%20Embeddings-4B5563?style=flat-square" />
-</p>
-<p align="left">
-  <b>Vision / Document Processing</b><br/>
+  <b>Vision & Document Processing</b><br/>
   <img src="https://img.shields.io/badge/Claude%20Vision-D97757?style=flat-square&logo=claude&logoColor=white" />
   <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
   <img src="https://img.shields.io/badge/EasyOCR-4B5563?style=flat-square" />
@@ -91,16 +95,22 @@ Multi-channel Vietnamese customer-support bot for a karaoke chain, running acros
 <p align="left">
   <b>Databases</b><br/>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/ScyllaDB-4A154B?style=flat-square&logo=scylladb&logoColor=white" />
+  <img src="https://img.shields.io/badge/ScyllaDB-2D2D2D?style=flat-square&logo=scylladb&logoColor=white" />
   <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
 </p>
 <p align="left">
-  <b>Infra / Integrations</b><br/>
-  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Facebook%20Messenger%20Platform-0866FF?style=flat-square&logo=messenger&logoColor=white" />
+  <b>Deployment</b><br/>
+  <img src="https://img.shields.io/badge/Cloudflared%20Tunnel%20%26%20Mesh-F38020?style=flat-square&logo=cloudflare&logoColor=white" />
+  <img src="https://img.shields.io/badge/Podman-892CA0?style=flat-square&logo=podman&logoColor=white" />
 </p>
 
 <br/>
+
+### 📊 GitHub Stats
+<p align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=justkiddo-21&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=justkiddo-21&layout=compact&theme=tokyonight&hide_border=true" />
+</p>
 
 ### 📈 Hoạt động (31 ngày gần nhất)
 <p align="center">
